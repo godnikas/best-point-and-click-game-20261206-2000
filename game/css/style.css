@@ -1,0 +1,113 @@
+/* Ember & the Tide-Lantern — presentation only. Layout, dialogue bar, inventory strip. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0d0a1a; height: 100%; overflow: hidden; }
+body { font-family: Georgia, 'Times New Roman', serif; color: #f3e9d2; }
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  margin: 0 auto;
+  transform-origin: top center;
+  background: #171226;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(0, 0, 0, .8);
+}
+#scene { display: block; width: 1280px; height: 800px; }
+
+#titlebar {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 12px 20px;
+  background: linear-gradient(to bottom, rgba(10, 6, 24, .72), rgba(10, 6, 24, 0));
+  pointer-events: none;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .9);
+}
+#titlebar .title { font-size: 20px; letter-spacing: 4px; font-weight: bold; color: #ffd98a; }
+#titlebar .subtitle { font-size: 13px; font-style: italic; color: #cfc4a8; letter-spacing: 1px; }
+
+#tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(16, 10, 34, .92);
+  border: 1px solid #c9a35c;
+  color: #ffe9b8;
+  font-size: 15px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  z-index: 5;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .6);
+}
+
+#dialogue {
+  position: absolute; left: 40px; right: 40px; bottom: 108px;
+  min-height: 92px;
+  background: linear-gradient(to bottom, rgba(24, 16, 44, .94), rgba(14, 9, 30, .96));
+  border: 1px solid #8a6f3c;
+  border-radius: 10px;
+  padding: 12px 20px 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .65);
+  z-index: 4;
+}
+#speaker { font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: #ffd98a; margin-bottom: 4px; }
+#line { font-size: 20px; line-height: 1.45; color: #f7efdb; }
+#continue { text-align: right; font-size: 13px; color: #b7a67e; font-style: italic; margin-top: 4px; }
+
+#inventory {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 92px;
+  display: flex; align-items: center; gap: 14px;
+  padding: 0 20px;
+  background: linear-gradient(to top, rgba(12, 8, 26, .97), rgba(12, 8, 26, .82));
+  border-top: 1px solid #6d5626;
+  z-index: 4;
+}
+.inv-label {
+  font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #c9a35c;
+  writing-mode: horizontal-tb; white-space: nowrap;
+}
+.slots { display: flex; gap: 10px; }
+.slot {
+  width: 56px; height: 56px;
+  border: 2px solid #5d4a26;
+  border-radius: 8px;
+  background: rgba(255, 235, 180, .06);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+.slot.empty { cursor: default; border-style: dashed; opacity: .55; }
+.slot.selected { border-color: #ffd98a; box-shadow: 0 0 0 2px #ffd98a, 0 0 18px rgba(255, 217, 138, .55); background: rgba(255, 217, 138, .16); }
+.slot svg { width: 38px; height: 38px; }
+.slot .slot-name {
+  position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%);
+  font-size: 10px; color: #b7a67e; white-space: nowrap;
+}
+.inv-hint { margin-left: auto; font-size: 13px; font-style: italic; color: #9c8f6d; max-width: 300px; text-align: right; }
+
+#ending[hidden], #dialogue[hidden], #tooltip[hidden] { display: none !important; }
+
+#ending {
+  position: absolute; inset: 0; z-index: 6;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 5, 20, .45);
+}
+.ending-card {
+  max-width: 640px;
+  background: linear-gradient(to bottom, rgba(30, 20, 54, .97), rgba(16, 10, 34, .97));
+  border: 1px solid #c9a35c;
+  border-radius: 14px;
+  padding: 30px 40px;
+  text-align: center;
+  box-shadow: 0 10px 50px rgba(0, 0, 0, .8);
+}
+.ending-card h1 { margin: 0 0 12px; font-size: 30px; color: #ffd98a; letter-spacing: 1px; }
+.ending-card p { font-size: 18px; line-height: 1.55; color: #f3e9d2; }
+.ending-sub { font-size: 14px !important; letter-spacing: 3px; text-transform: uppercase; color: #c9a35c; }
+#again {
+  margin-top: 8px; padding: 10px 26px;
+  font-family: Georgia, serif; font-size: 17px;
+  background: #c9a35c; color: #241a08; border: none; border-radius: 8px; cursor: pointer;
+}
+#again:hover { background: #ffd98a; }

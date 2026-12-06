@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ember &amp; the Tide-Lantern — a point &amp; click tale</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="1280" height="800"></canvas>
+  <div id="titlebar"><span class="title">EMBER &amp; THE TIDE-LANTERN</span><span class="subtitle">a point &amp; click tale in one room</span></div>
+  <div id="tooltip" hidden></div>
+  <div id="dialogue" hidden>
+    <div id="speaker"></div>
+    <div id="line"></div>
+    <div id="continue">click to continue &#9656;</div>
+  </div>
+  <div id="inventory" aria-label="Inventory">
+    <div class="inv-label">Satchel</div>
+    <div class="slots" id="slots"></div>
+    <div class="inv-hint" id="inv-hint">Click an object, then click where to use it.</div>
+  </div>
+  <div id="ending" hidden>
+    <div class="ending-card">
+      <h1>The tide-lantern burns again</h1>
+      <p>The light sweeps the black sea, and far out in the storm the fleet turns for home.<br>
+      Old Maro is already asleep in his chair, smiling. You did it, Wren.</p>
+      <p class="ending-sub">THE END &mdash; thank you for playing</p>
+      <button id="again" type="button">Play again</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
